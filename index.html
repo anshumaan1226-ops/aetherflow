@@ -19,7 +19,10 @@
       font-family: 'Space Grotesk', 'Inter', sans-serif;
     }
 
-    /* Full-screen Live AI Neural Circuit Canvas */
+    button, a {
+      touch-action: manipulation;
+    }
+
     #ai-canvas {
       position: fixed;
       inset: 0;
@@ -68,7 +71,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Animated Tech Keyframes */
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     @keyframes pulseGlow { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
@@ -89,45 +91,17 @@
       pointer-events: none;
     }
 
-    /* Marquee */
     .marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* WhatsApp Pulse */
     @keyframes waPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); } 50% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); } }
     .wa-pulse { animation: waPulse 2.4s infinite; }
-
-    /* Payment Switch */
-    .pay-switch {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #020617;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 4px;
-    }
-    .pay-switch-slider {
-      position: absolute;
-      top: 4px; bottom: 4px; left: 4px;
-      width: calc(50% - 4px);
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
-      z-index: 0;
-    }
-    .pay-switch.debit-active .pay-switch-slider {
-      transform: translateX(100%);
-      background: linear-gradient(135deg, #10b981, #34d399);
-    }
-    .pay-switch button { position: relative; z-index: 1; }
 
     .modal-enter { animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes modalPop { from { opacity: 0; transform: scale(0.96) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Live Full-Screen AI Neural Network & Data Packet Animation -->
   <canvas id="ai-canvas"></canvas>
   <div class="cyber-vignette"></div>
 
@@ -154,7 +128,7 @@
     </div>
   </header>
 
-  <!-- Hero with Live AI Processor Core -->
+  <!-- Hero -->
   <section class="relative mx-auto max-w-6xl px-4 pt-14 sm:pt-20 pb-14">
     <div class="grid lg:grid-cols-2 gap-10 items-center">
       <div class="text-center lg:text-left">
@@ -166,7 +140,7 @@
           Next-Gen AI Websites Built to Convert.
         </h1>
         <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-          <strong class="text-white">High Tech Agency</strong> builds animated websites powered by live AI neural circuits, 1-tap WhatsApp booking, and seamless <strong class="text-sky-300">UPI &amp; Debit Card</strong> checkouts.
+          <strong class="text-white">High Tech Agency</strong> builds animated websites powered by live AI neural circuits, 1-tap WhatsApp booking, and instant <strong class="text-sky-300">UPI</strong> checkout.
         </p>
         <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
           <button type="button" id="heroDemoBtn" class="rounded-full bg-sky-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_35px_rgba(56,189,248,0.45)] hover:bg-sky-400 transition">
@@ -178,7 +152,7 @@
         </div>
       </div>
 
-      <!-- Animated AI Chip & Telemetry Card -->
+      <!-- Animated AI Chip Card -->
       <div class="flex justify-center">
         <div class="float-y glass rounded-3xl p-6 sm:p-8 border-sky-400/35 w-full max-w-md relative">
           <div class="scan-bar"></div>
@@ -212,8 +186,8 @@
               <div class="text-slate-400">Instant Pay</div>
             </div>
             <div class="rounded-xl bg-slate-950/75 border border-white/10 py-2">
-              <div class="font-bold text-fuchsia-400">Debit</div>
-              <div class="text-slate-400">Card Ready</div>
+              <div class="font-bold text-fuchsia-400">24/7</div>
+              <div class="text-slate-400">WhatsApp</div>
             </div>
           </div>
         </div>
@@ -226,18 +200,18 @@
     <div class="marquee-track flex items-center gap-10 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
       <span>AI Neural Microchips</span><span class="text-sky-500">•</span>
       <span>Live Circuit Animations</span><span class="text-sky-500">•</span>
-      <span>UPI &amp; Debit Card Checkout</span><span class="text-sky-500">•</span>
+      <span>Direct UPI Checkout</span><span class="text-sky-500">•</span>
       <span>1-Tap WhatsApp Automation</span><span class="text-sky-500">•</span>
       <span>Clinics • Gyms • Institutes</span><span class="text-sky-500">•</span>
       <span>AI Neural Microchips</span><span class="text-sky-500">•</span>
       <span>Live Circuit Animations</span><span class="text-sky-500">•</span>
-      <span>UPI &amp; Debit Card Checkout</span><span class="text-sky-500">•</span>
+      <span>Direct UPI Checkout</span><span class="text-sky-500">•</span>
       <span>1-Tap WhatsApp Automation</span><span class="text-sky-500">•</span>
       <span>Clinics • Gyms • Institutes</span><span class="text-sky-500">•</span>
     </div>
   </div>
 
-  <!-- AI Machines & Chips Section -->
+  <!-- AI Machines & Chips -->
   <section id="machines" class="mx-auto max-w-6xl px-4 py-16">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <div class="text-xs font-bold uppercase tracking-[0.2em] text-sky-400">High-Tech Visual Stack</div>
@@ -275,14 +249,13 @@
         <div class="mb-5 h-32 flex items-center justify-center rounded-2xl bg-slate-950/80 border border-fuchsia-500/25">
           <svg viewBox="0 0 150 96" class="w-32 h-24">
             <rect x="12" y="14" width="126" height="68" rx="11" fill="#0f172a" stroke="#c084fc" stroke-width="2" />
-            <rect x="26" y="30" width="24" height="17" rx="4" fill="#fbbf24" fill-opacity="0.85" class="pulse-glow" />
-            <line x1="26" y1="62" x2="88" y2="62" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" class="dash-flow" />
-            <circle cx="112" cy="62" r="8" fill="#10b981" fill-opacity="0.85" />
-            <text x="112" y="38" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="700">DEBIT</text>
+            <circle cx="52" cy="48" r="18" fill="none" stroke="#38bdf8" stroke-width="2" class="spin-slow" />
+            <line x1="78" y1="48" x2="122" y2="48" stroke="#34d399" stroke-width="3" stroke-linecap="round" class="dash-flow" />
+            <text x="100" y="34" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="700">UPI PAY</text>
           </svg>
         </div>
-        <h3 class="text-xl font-bold text-white">UPI &amp; Debit Card Checkout</h3>
-        <p class="mt-2 text-sm text-slate-300 leading-relaxed">Clean, professional payment switcher supporting instant UPI (<span class="font-mono text-sky-300">9917910098@ptaxis</span>) and Debit Cards.</p>
+        <h3 class="text-xl font-bold text-white">Instant UPI Checkout</h3>
+        <p class="mt-2 text-sm text-slate-300 leading-relaxed">Direct bank settlement via <span class="font-mono text-sky-300">9917910098@ptaxis</span> with 1-tap UPI app launch and WhatsApp confirmation.</p>
       </div>
     </div>
   </section>
@@ -290,10 +263,10 @@
   <!-- 3 Launch Packages -->
   <section id="pricing" class="mx-auto max-w-6xl px-4 py-16">
     <div class="text-center mb-12">
-      <div class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">UPI &amp; Debit Card Checkout</div>
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Direct UPI Checkout</div>
       <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Launch Packages</h2>
       <p class="mt-2.5 text-sm text-slate-400">
-        Instant settlement via UPI (<span class="text-sky-300 font-mono">9917910098@ptaxis</span>) or Debit Card.
+        Instant settlement via UPI: <span class="text-sky-300 font-mono">9917910098@ptaxis</span>
       </p>
     </div>
 
@@ -311,7 +284,7 @@
           </ul>
         </div>
         <button type="button" data-pay-plan="Starter Plan" data-pay-amount="4999" class="mt-8 w-full rounded-xl bg-sky-500 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 transition">
-          Pay via UPI / Debit Card
+          Pay via UPI — ₹4,999
         </button>
       </div>
 
@@ -322,16 +295,16 @@
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Package 2 • Growth</div>
           <div class="mt-3 text-4xl font-extrabold text-white">₹9,999</div>
-          <p class="mt-1.5 text-xs text-slate-300">One-time • Booking + Payments</p>
+          <p class="mt-1.5 text-xs text-slate-300">One-time • Booking + UPI Flow</p>
           <ul class="mt-6 space-y-3 text-sm text-slate-200">
             <li>✓ Everything in Starter Plan</li>
-            <li>✓ <strong>UPI + Debit Card</strong> Checkout Switch</li>
+            <li>✓ Priority UPI Checkout Flow</li>
             <li>✓ Google Sheets Lead Sync</li>
             <li>✓ AI Chip &amp; Circuit Animations</li>
           </ul>
         </div>
         <button type="button" data-pay-plan="Growth Plan" data-pay-amount="9999" class="mt-8 w-full rounded-xl bg-white py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-300 transition shadow-lg">
-          Pay via UPI / Debit Card
+          Pay via UPI — ₹9,999
         </button>
       </div>
 
@@ -348,7 +321,7 @@
           </ul>
         </div>
         <button type="button" data-pay-plan="Scale Plan" data-pay-amount="19999" class="mt-8 w-full rounded-xl bg-fuchsia-500 py-3.5 text-sm font-bold text-white hover:bg-fuchsia-400 transition">
-          Pay via UPI / Debit Card
+          Pay via UPI — ₹19,999
         </button>
       </div>
     </div>
@@ -357,4 +330,22 @@
   <!-- FAQ -->
   <section id="faq" class="mx-auto max-w-4xl px-4 pb-20 space-y-3">
     <div class="glass rounded-2xl p-6">
-      <div class="font-bold text-white">How do UPI &amp; Debit Card payments work?</
+      <div class="font-bold text-white">How do UPI payments work?</div>
+      <p class="mt-1.5 text-sm text-slate-300">Tap any package button above to copy <span class="font-mono text-sky-300">9917910098@ptaxis</span> or open your UPI app directly, then share the screenshot on WhatsApp.</p>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 bg-slate-950/70 py-8 text-center text-xs text-slate-400">
+    © 2026 <strong class="text-slate-200">High Tech Agency</strong> • WhatsApp: +91 9917910098 • UPI: 9917910098@ptaxis
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a
+    href="https://wa.me/919917910098?text=Hi%20High%20Tech%20Agency%2C%20I%20want%20to%20discuss%20a%20website."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="wa-pulse fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-slate-950 shadow-2xl hover:bg-emerald-400 hover:scale-110 transition"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 fill-current" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-
