@@ -3,25 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>High Tech Agency — High-Converting Web &amp; AI Growth Systems</title>
+  <title>High Tech Agency — 3D Web Systems, AI &amp; Payment Automation</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- GSAP & Lenis for Agency-Level Motion -->
+  <!-- Three.js (3D AI Chip & Particles), GSAP & Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
 
-    :root {
-      --bg: #030712;
-      --accent: #38bdf8;
-      --accent-2: #a855f7;
-      --emerald: #10b981;
-    }
-
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--bg);
+      background: #020617;
       color: #f8fafc;
       overflow-x: hidden;
     }
@@ -30,23 +24,13 @@
       font-family: 'Space Grotesk', 'Inter', sans-serif;
     }
 
-    /* Animated Ambient Background */
-    .aura {
+    #bg-canvas {
       position: fixed;
-      inset: -25%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: -2;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.18), transparent 38%),
-        radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.16), transparent 38%),
-        radial-gradient(circle at 52% 84%, rgba(16, 185, 129, 0.14), transparent 42%);
-      animation: drift 18s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-
-    @keyframes drift {
-      0% { transform: scale(1) translate3d(0, 0, 0); }
-      100% { transform: scale(1.1) translate3d(-3%, 3%, 0); }
     }
 
     .grid-bg {
@@ -55,116 +39,109 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 46px 46px;
-      mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 50%, transparent 100%);
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 45%, transparent 100%);
     }
 
-    /* Spotlight Glass Card */
     .glass {
       position: relative;
       background: rgba(15, 23, 42, 0.62);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       overflow: hidden;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
 
-    .glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(56, 189, 248, 0.14),
-        transparent 45%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-
-    .glass:hover::before {
-      opacity: 1;
-    }
-
     .glass:hover {
       transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 24px 55px -18px rgba(56, 189, 248, 0.28);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 24px 60px -18px rgba(56, 189, 248, 0.32);
     }
 
-    /* Highlighted Popular Pricing Card */
     .popular-card {
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.11), rgba(15, 23, 42, 0.85) 55%);
-      border: 1px solid rgba(52, 211, 153, 0.55);
-      box-shadow: 0 24px 65px -20px rgba(16, 185, 129, 0.32);
-    }
-
-    .popular-card:hover {
-      border-color: rgba(52, 211, 153, 0.9);
-      box-shadow: 0 30px 75px -18px rgba(16, 185, 129, 0.42);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.88) 55%);
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      box-shadow: 0 24px 70px -20px rgba(16, 185, 129, 0.35);
     }
 
     .grad-text {
-      background: linear-gradient(135deg, #ffffff 12%, #38bdf8 55%, #c084fc 100%);
+      background: linear-gradient(135deg, #ffffff 10%, #38bdf8 52%, #c084fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Subtle Glow Pulse for Badge & Floating Button */
-    @keyframes softPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
-      50% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+    /* Animated Tech Chip / Circuit Pulses */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -40; }
     }
 
-    .wa-pulse {
-      animation: softPulse 2.4s infinite;
-    }
+    .spin-slow { transform-origin: center; animation: spinSlow 18s linear infinite; }
+    .spin-rev { transform-origin: center; animation: spinReverse 14s linear infinite; }
+    .pulse-glow { transform-origin: center; animation: pulseGlow 2.8s ease-in-out infinite; }
+    .dash-flow { stroke-dasharray: 8 6; animation: dashFlow 2.2s linear infinite; }
 
-    /* Marquee Strip */
+    /* Marquee */
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 26s linear infinite;
+      animation: marquee 28s linear infinite;
     }
-
     @keyframes marquee {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
 
-    /* Modal Animation */
+    /* WhatsApp Floating Pulse */
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+      50% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+    }
+    .wa-pulse { animation: waPulse 2.4s infinite; }
+
+    /* Modal Pop */
     .modal-enter {
       animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <div class="aura"></div>
+  <!-- Interactive 3D WebGL Background (AI Chip Core + Rotating Rings + Particles) -->
+  <canvas id="bg-canvas"></canvas>
   <div class="grid-bg"></div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
       <a href="#" class="brand-font flex items-center gap-2.5 text-lg font-bold tracking-tight">
         <span class="h-3 w-3 rounded-full bg-sky-400 shadow-[0_0_16px_#38bdf8]"></span>
         <span>High Tech <span class="text-sky-400">Agency</span></span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#services" class="hover:text-white transition">Systems</a>
+        <a href="#services" class="hover:text-white transition">3D Tech Systems</a>
         <a href="#pricing" class="hover:text-white transition">Packages</a>
         <a href="#faq" class="hover:text-white transition">FAQ</a>
       </nav>
       <div class="flex items-center gap-2.5">
-        <a href="https://wa.me/919917910098?text=Hi%20High%20Tech%20Agency%2C%20I%20want%20to%20discuss%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10 transition">
+        <a href="https://wa.me/919917910098?text=Hi%20High%20Tech%20Agency%2C%20I%20want%20to%20build%20a%203D%20animated%20website." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10 transition">
           WhatsApp
         </a>
         <button type="button" onclick="openDemoModal()" class="rounded-full bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 hover:bg-sky-300 transition shadow-lg">
@@ -175,125 +152,152 @@
   </header>
 
   <!-- Hero -->
-  <section class="mx-auto max-w-5xl px-4 pt-16 sm:pt-24 pb-12 text-center">
-    <div class="hero-stagger inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300 mb-6">
+  <section class="relative mx-auto max-w-5xl px-4 pt-20 sm:pt-28 pb-14 text-center">
+    <div class="hero-stagger inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300 mb-6 backdrop-blur-md">
       <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      Web Systems • WhatsApp Booking • UPI &amp; Card Payments
+      3D AI Web Engine • Live WhatsApp Booking • UPI &amp; Cards
     </div>
 
-    <h1 class="hero-stagger text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] grad-text">
-      Turn Google Visitors Into Paid Clients.
+    <h1 class="hero-stagger text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.07] grad-text">
+      Next-Gen 3D Websites That Print Bookings.
     </h1>
 
     <p class="hero-stagger mx-auto mt-6 max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-      <strong class="text-white">High Tech Agency</strong> builds fast, animated websites with 1-tap WhatsApp booking and built-in <strong class="text-sky-300">UPI, Debit &amp; Credit Card</strong> checkouts—helping clinics, gyms, and institutes scale across India without monthly agency fees.
+      <strong class="text-white">High Tech Agency</strong> engineers futuristic animated websites with moving AI chips, instant WhatsApp booking, and built-in <strong class="text-sky-300">UPI, Debit &amp; Credit Card</strong> checkouts for ambitious businesses across India.
     </p>
 
     <div class="hero-stagger mt-9 flex flex-wrap items-center justify-center gap-3.5">
-      <button type="button" onclick="openDemoModal()" class="rounded-full bg-sky-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_35px_rgba(56,189,248,0.45)] hover:bg-sky-400 hover:scale-[1.03] active:scale-[0.98] transition">
+      <button type="button" onclick="openDemoModal()" class="rounded-full bg-sky-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_38px_rgba(56,189,248,0.5)] hover:bg-sky-400 hover:scale-[1.03] active:scale-[0.98] transition">
         Get Your Free Preview Site
       </button>
-      <a href="#pricing" class="rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition">
+      <a href="#pricing" class="rounded-full border border-white/15 bg-slate-950/60 backdrop-blur-md px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition">
         Compare 3 Packages →
       </a>
     </div>
 
     <!-- Metrics -->
-    <div class="hero-stagger mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
+    <div class="hero-stagger mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
       <div class="glass rounded-2xl p-5">
-        <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">&lt; 30s</div>
-        <div class="mt-1 text-xs text-slate-400">Booking Response Flow</div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">60 FPS</div>
+        <div class="mt-1 text-xs text-slate-400">3D GPU-Accelerated Motion</div>
       </div>
       <div class="glass rounded-2xl p-5">
-        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400">24/7</div>
-        <div class="mt-1 text-xs text-slate-400">UPI &amp; Card Acceptance</div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">24/7</div>
+        <div class="mt-1 text-xs text-slate-400">UPI &amp; Card Payments</div>
       </div>
       <div class="glass rounded-2xl p-5">
-        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">3.2×</div>
-        <div class="mt-1 text-xs text-slate-400">Higher Inquiry Conversion</div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400">3.2×</div>
+        <div class="mt-1 text-xs text-slate-400">Higher Inquiry Rate</div>
       </div>
       <div class="glass rounded-2xl p-5">
         <div class="text-2xl sm:text-3xl font-extrabold text-fuchsia-400">₹0/mo</div>
-        <div class="mt-1 text-xs text-slate-400">No Hidden Agency Fees</div>
+        <div class="mt-1 text-xs text-slate-400">No Monthly Agency Fee</div>
       </div>
     </div>
   </section>
 
-  <!-- Trust Marquee -->
-  <div class="border-y border-white/10 bg-slate-950/50 py-3.5 overflow-hidden my-6">
-    <div class="marquee-track flex items-center gap-10 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-      <span>Dental &amp; Skin Clinics</span><span class="text-sky-500">•</span>
-      <span>Fitness Studios &amp; Gyms</span><span class="text-sky-500">•</span>
-      <span>Coaching Institutes</span><span class="text-sky-500">•</span>
-      <span>Interior Designers</span><span class="text-sky-500">•</span>
-      <span>Direct UPI &amp; Card Checkout</span><span class="text-sky-500">•</span>
+  <!-- Tech Marquee -->
+  <div class="border-y border-white/10 bg-slate-950/55 backdrop-blur-md py-3.5 overflow-hidden my-6">
+    <div class="marquee-track flex items-center gap-10 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+      <span>3D Interactive AI Cores</span><span class="text-sky-500">•</span>
+      <span>Animated Microchip Visuals</span><span class="text-sky-500">•</span>
+      <span>UPI, Debit &amp; Credit Cards</span><span class="text-sky-500">•</span>
       <span>1-Tap WhatsApp Booking</span><span class="text-sky-500">•</span>
-      <span>Dental &amp; Skin Clinics</span><span class="text-sky-500">•</span>
-      <span>Fitness Studios &amp; Gyms</span><span class="text-sky-500">•</span>
-      <span>Coaching Institutes</span><span class="text-sky-500">•</span>
-      <span>Interior Designers</span><span class="text-sky-500">•</span>
-      <span>Direct UPI &amp; Card Checkout</span><span class="text-sky-500">•</span>
+      <span>Clinics, Gyms &amp; Institutes</span><span class="text-sky-500">•</span>
+      <span>3D Interactive AI Cores</span><span class="text-sky-500">•</span>
+      <span>Animated Microchip Visuals</span><span class="text-sky-500">•</span>
+      <span>UPI, Debit &amp; Credit Cards</span><span class="text-sky-500">•</span>
       <span>1-Tap WhatsApp Booking</span><span class="text-sky-500">•</span>
+      <span>Clinics, Gyms &amp; Institutes</span><span class="text-sky-500">•</span>
     </div>
   </div>
 
-  <!-- Services -->
+  <!-- Services with Animated AI Chip / Machine SVG Art -->
   <section id="services" class="mx-auto max-w-6xl px-4 py-16">
     <div class="reveal text-center max-w-2xl mx-auto mb-12">
-      <div class="text-xs font-bold uppercase tracking-[0.2em] text-sky-400">What We Build</div>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Engineered for High-Ticket Conversions</h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-400">Every pixel is designed to turn mobile visitors from Google Maps into confirmed bookings and instant payments.</p>
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-sky-400">Automated Tech Architecture</div>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Living, Animated Interfaces</h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-400">Built-in high-tech AI chips, rotating cyber rings, and live payment routing that make every visitor trust your brand instantly.</p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
+      <!-- Card 1: Animated AI Microchip -->
       <div class="reveal-card glass rounded-3xl p-7">
-        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 font-bold text-lg">01</div>
-        <h3 class="text-xl font-bold text-white">Animated Web Systems</h3>
-        <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">Ultra-fast, mobile-first websites with smooth scroll choreography that immediately build trust and make your brand stand out above competitors.</p>
+        <div class="mb-5 h-28 flex items-center justify-center rounded-2xl bg-slate-950/70 border border-sky-500/20">
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <rect x="34" y="34" width="52" height="52" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <rect x="46" y="46" width="28" height="28" rx="5" fill="#0ea5e9" fill-opacity="0.2" stroke="#7dd3fc" stroke-width="1.5" class="pulse-glow" />
+            <circle cx="60" cy="60" r="6" fill="#38bdf8" class="pulse-glow" />
+            <!-- Moving Circuit Lines -->
+            <path d="M60 10 L60 34 M45 14 L45 34 M75 14 L75 34 M60 86 L60 110 M45 86 L45 106 M75 86 L75 106" stroke="#38bdf8" stroke-width="2" class="dash-flow" />
+            <path d="M10 60 L34 60 M14 45 L34 45 M14 75 L34 75 M86 60 L110 60 M86 45 L106 45 M86 75 L106 75" stroke="#a855f7" stroke-width="2" class="dash-flow" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white">AI Chip &amp; 3D Motion</h3>
+        <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">Interactive WebGL 3D neural cores and animated microchip graphics that run smoothly at 60 FPS on phones and laptops.</p>
       </div>
+
+      <!-- Card 2: Rotating High-Tech Turbine / Engine -->
       <div class="reveal-card glass rounded-3xl p-7">
-        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 font-bold text-lg">02</div>
-        <h3 class="text-xl font-bold text-white">WhatsApp Booking Flow</h3>
-        <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">1-tap pre-filled appointment and inquiry buttons wired directly to your WhatsApp so hot leads never wait or drop off.</p>
+        <div class="mb-5 h-28 flex items-center justify-center rounded-2xl bg-slate-950/70 border border-emerald-500/20">
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="14 8" class="spin-slow" />
+            <circle cx="60" cy="60" r="28" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 6" class="spin-rev" />
+            <circle cx="60" cy="60" r="12" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="2" class="pulse-glow" />
+            <circle cx="60" cy="60" r="4" fill="#6ee7b7" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white">WhatsApp Automation Engine</h3>
+        <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">Every button routes high-intent leads straight into your WhatsApp with pre-filled booking details so you close faster.</p>
       </div>
+
+      <!-- Card 3: Payment Routing Matrix -->
       <div class="reveal-card glass rounded-3xl p-7">
-        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-fuchsia-500/15 text-fuchsia-400 font-bold text-lg">03</div>
-        <h3 class="text-xl font-bold text-white">UPI &amp; Card Payments</h3>
-        <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">Collect consultation deposits, gym memberships, or course fees directly into your bank account via UPI, Debit Card, and Credit Card.</p>
+        <div class="mb-5 h-28 flex items-center justify-center rounded-2xl bg-slate-950/70 border border-fuchsia-500/20">
+          <svg viewBox="0 0 140 90" class="w-32 h-20">
+            <rect x="12" y="14" width="116" height="62" rx="10" fill="#0f172a" stroke="#c084fc" stroke-width="2" />
+            <rect x="24" y="28" width="22" height="16" rx="3" fill="#fbbf24" fill-opacity="0.8" class="pulse-glow" />
+            <line x1="24" y1="58" x2="72" y2="58" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" class="dash-flow" />
+            <circle cx="102" cy="56" r="8" fill="#ef4444" fill-opacity="0.8" />
+            <circle cx="111" cy="56" r="8" fill="#f59e0b" fill-opacity="0.8" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white">UPI + Debit &amp; Credit Cards</h3>
+        <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">Accept instant UPI (<span class="font-mono text-sky-300">9917910098@ptaxis</span>), Debit Cards, and Credit Cards with direct bank settlement.</p>
       </div>
     </div>
   </section>
 
-  <!-- Pricing / Packages -->
+  <!-- 3 Packages connected to UPI + Debit/Credit Card Checkout -->
   <section id="pricing" class="mx-auto max-w-6xl px-4 py-16">
     <div class="reveal text-center mb-12">
-      <div class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Transparent Packages</div>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Simple Launch Plans</h2>
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Connected Payment Checkout</div>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Launch Packages</h2>
       <p class="mt-2.5 text-sm text-slate-400">
-        Direct settlement via UPI (<span class="text-sky-300 font-mono">9917910098@ptaxis</span>) or Debit / Credit Card checkout.
+        Direct UPI: <span class="text-sky-300 font-mono">9917910098@ptaxis</span> • Debit Card / Credit Card supported on every plan.
       </p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6 items-stretch">
-      <!-- Package 1: Starter -->
+      <!-- Starter -->
       <div class="reveal-card glass rounded-3xl p-7 flex flex-col justify-between">
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Package 1 • Starter</div>
           <div class="mt-3 text-4xl font-extrabold text-white">₹4,999</div>
-          <p class="mt-1.5 text-xs text-slate-400">One-time setup • Best for getting online fast</p>
+          <p class="mt-1.5 text-xs text-slate-400">One-time • Fast Animated Launch</p>
           <ul class="mt-6 space-y-3 text-sm text-slate-300">
-            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Animated Mobile-First Website</li>
-            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> 1-Tap WhatsApp Booking Setup</li>
+            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> 3D Animated Mobile Website</li>
+            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> 1-Tap WhatsApp Booking</li>
             <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Google Maps Pin Integration</li>
-            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Direct UPI Payment Button</li>
+            <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Direct UPI Payment Setup</li>
           </ul>
         </div>
-        <button type="button" onclick="openPayModal('Starter Plan', '4999')" class="mt-8 w-full rounded-xl bg-sky-500/90 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 transition">
-          Choose Starter
+        <button type="button" onclick="openPayModal('Starter Plan', '4999', 'upi')" class="mt-8 w-full rounded-xl bg-sky-500 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 transition">
+          Pay via UPI / Card — ₹4,999
         </button>
       </div>
 
-      <!-- Package 2: Growth (Highlighted) -->
+      <!-- Growth (Popular) -->
       <div class="reveal-card glass popular-card rounded-3xl p-7 flex flex-col justify-between md:-translate-y-3 relative">
         <div class="absolute top-5 right-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
           Most Popular
@@ -301,57 +305,34 @@
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Package 2 • Growth</div>
           <div class="mt-3 text-4xl font-extrabold text-white">₹9,999</div>
-          <p class="mt-1.5 text-xs text-slate-300">One-time setup • Best for reducing no-shows</p>
+          <p class="mt-1.5 text-xs text-slate-300">One-time • Booking + Card Payments</p>
           <ul class="mt-6 space-y-3 text-sm text-slate-200">
             <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Everything in Starter Plan</li>
             <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> <strong>UPI, Debit &amp; Credit Card</strong> Checkout</li>
-            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Google Sheets Lead Capture Sync</li>
-            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Custom Demo Booking Modal</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Automated Google Sheets Lead Sync</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Moving AI Chip &amp; 3D Animations</li>
           </ul>
         </div>
-        <button type="button" onclick="openPayModal('Growth Plan', '9999')" class="mt-8 w-full rounded-xl bg-white py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-300 transition shadow-lg">
-          Launch Growth System
+        <button type="button" onclick="openPayModal('Growth Plan', '9999', 'upi')" class="mt-8 w-full rounded-xl bg-white py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-300 transition shadow-lg">
+          Pay via UPI / Card — ₹9,999
         </button>
       </div>
 
-      <!-- Package 3: Scale -->
+      <!-- Scale -->
       <div class="reveal-card glass rounded-3xl p-7 flex flex-col justify-between">
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-fuchsia-400">Package 3 • Scale</div>
           <div class="mt-3 text-4xl font-extrabold text-white">₹19,999</div>
-          <p class="mt-1.5 text-xs text-slate-400">Complete digital growth engine for brands</p>
+          <p class="mt-1.5 text-xs text-slate-400">Complete Full-Stack Growth Engine</p>
           <ul class="mt-6 space-y-3 text-sm text-slate-300">
             <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> Everything in Growth Plan</li>
-            <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> Telegram Instant Lead Alerts Bot</li>
-            <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> Multi-Section Custom Animations</li>
+            <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> Telegram Instant Lead Alert Bot</li>
+            <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> Custom 3D WebGL Hero Scenes</li>
             <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> Priority Support &amp; Revisions</li>
           </ul>
         </div>
-        <button type="button" onclick="openPayModal('Scale Plan', '19999')" class="mt-8 w-full rounded-xl bg-fuchsia-500/90 py-3.5 text-sm font-bold text-white hover:bg-fuchsia-400 transition">
-          Choose Scale
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="mx-auto max-w-4xl px-4 pb-16">
-    <div class="reveal glass rounded-3xl p-8 sm:p-12 text-center border-sky-400/30">
-      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Ready to Upgrade Your Business Online?</h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-        Message High Tech Agency on WhatsApp to claim a custom preview tailored to your brand.
-      </p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a
-          href="https://wa.me/919917910098?text=Hi%20High%20Tech%20Agency%2C%20I%20want%20to%20see%20a%20live%20demo%20preview%20for%20my%20business."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 hover:scale-[1.03] transition"
-        >
-          Chat on WhatsApp →
-        </a>
-        <button type="button" onclick="openDemoModal()" class="rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition">
-          Schedule Demo Slot
+        <button type="button" onclick="openPayModal('Scale Plan', '19999', 'upi')" class="mt-8 w-full rounded-xl bg-fuchsia-500 py-3.5 text-sm font-bold text-white hover:bg-fuchsia-400 transition">
+          Pay via UPI / Card — ₹19,999
         </button>
       </div>
     </div>
@@ -360,26 +341,25 @@
   <!-- FAQ -->
   <section id="faq" class="mx-auto max-w-4xl px-4 pb-20 space-y-3.5">
     <div class="reveal glass rounded-2xl p-6">
-      <div class="font-bold text-white">Can I pay via Debit Card, Credit Card, or UPI?</div>
-      <p class="mt-1.5 text-sm text-slate-300">Yes. You can pay instantly via UPI to <span class="text-sky-300 font-mono">9917910098@ptaxis</span>, or tap the Debit / Credit Card option in any plan checkout to receive a secure payment link on WhatsApp.</p>
-    </div>
-    <div class="reveal glass rounded-2xl p-6">
-      <div class="font-bold text-white">Do you work remotely across India?</div>
-      <p class="mt-1.5 text-sm text-slate-300">Yes — High Tech Agency works with clinics, gyms, institutes, and service brands across Delhi NCR, Mumbai, Bengaluru, Pune, Hyderabad, and pan-India with fast WhatsApp onboarding.</p>
+      <div class="font-bold text-white">How do I pay with UPI or Debit / Credit Card?</div>
+      <p class="mt-1.5 text-sm text-slate-300">Click any package button above to open the checkout modal. Switch between the <strong>UPI</strong> tab (instant pay to <span class="font-mono text-sky-300">9917910098@ptaxis</span>) and the <strong>Debit / Credit Card</strong> tab (Visa, Mastercard &amp; RuPay supported).</p>
     </div>
   </section>
 
-  <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-400">
-    © 2026 <strong class="text-slate-200">High Tech Agency</strong> • WhatsApp: +91 9917910098 • Built for speed, design &amp; conversions.
+  <footer class="border-t border-white/10 bg-slate-950/60 backdrop-blur-md py-8 text-center text-xs text-slate-400">
+    © 2026 <strong class="text-slate-200">High Tech Agency</strong> • WhatsApp: +91 9917910098 • UPI: 9917910098@ptaxis
   </footer>
 
-  <!-- Floating Mobile WhatsApp Button -->
+  <!-- Floating WhatsApp Button -->
   <a
-    href="https://wa.me/919917910098?text=Hi%20High%20Tech%20Agency%2C%20I%20want%20to%20know%20more%20about%20your%20website%20packages."
+    href="https://wa.me/919917910098?text=Hi%20High%20Tech%20Agency%2C%20I%20want%20a%203D%20animated%20website%20for%20my%20business."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat on WhatsApp"
     class="wa-pulse fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-slate-950 shadow-2xl hover:bg-emerald-400 hover:scale-110 transition"
   >
     <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 fill-current" viewBox="0 0 24 24">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13 
+  
+
+      
