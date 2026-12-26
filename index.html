@@ -56,7 +56,7 @@
       -webkit-text-fill-color: transparent;
     }
     .reveal {
-      opacity: 0;
+      opacity: 1;
       transform: translateY(28px);
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -358,3 +358,39 @@
       const note = encodeURIComponent(`AetherFlow ${planName}`);
       document.getElementById('upiDeepLink').href = `upi://pay?pa=${UPI_ID}&pn=AetherFlow%20AI&am=${amount}&cu=INR&tn=${note}`;
       document.getElementById('upiProofWa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi AetherFlow, I completed UPI 
+      document.getElementById('copyBtn').textContent = 'Copy UPI ID';
+      const m = document.getElementById('upiModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModals() {
+      ['demoModal', 'upiModal'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+    }
+
+    function submitDemoToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('demoName').value.trim();
+      const phone = document.getElementById('demoPhone').value.trim();
+      const slot = document.getElementById('demoSlot').value;
+      const msg = `Hi AetherFlow, I want to book a free live demo.\nName/Business: ${name}\nPhone: ${phone}\nPreferred Slot: ${slot}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      closeModals();
+    }
+
+    function copyUpi() {
+      navigator.clipboard?.writeText(UPI_ID);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => (btn.textContent = 'Copy UPI ID'), 1800);
+    }
+
+    // Force all sections visible on mobile/desktop
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('show'));
+  </script>
+</body>
+</html>
