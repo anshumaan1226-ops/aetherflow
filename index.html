@@ -342,31 +342,36 @@
     </div>
   </div>
 
-  <script>
+    <script>
     const WHATSAPP_NUMBER = '919917910098';
     const UPI_ID = '9917910098@ptaxis';
 
-    // Modals
     function openDemoModal() {
       const m = document.getElementById('demoModal');
+      if (!m) return;
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
+
     function openUpiModal(planName, amount) {
-      document.getElementById('upiTitle').textContent = `${planName} — UPI`;
-      document.getElementById('upiAmountText').textContent = `₹${Number(amount).toLocaleString('en-IN')}`;
-      const note = encodeURIComponent(`AetherFlow ${planName}`);
-      document.getElementById('upiDeepLink').href = `upi://pay?pa=${UPI_ID}&pn=AetherFlow%20AI&am=${amount}&cu=INR&tn=${note}`;
-      document.getElementById('upiProofWa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi AetherFlow, I completed UPI 
-      document.getElementById('copyBtn').textContent = 'Copy UPI ID';
+      document.getElementById('upiTitle').textContent = planName + ' — UPI';
+      document.getElementById('upiAmountText').textContent = '₹' + Number(amount).toLocaleString('en-IN');
+      const note = encodeURIComponent('AetherFlow ' + planName);
+      document.getElementById('upiDeepLink').href = 'upi://pay?pa=' + UPI_ID + '&pn=AetherFlow%20AI&am=' + amount + '&cu=INR&tn=' + note;
+      const proofMsg = encodeURIComponent('Hi AetherFlow, I completed UPI payment of ₹' + amount + ' for ' + planName + '.');
+      document.getElementById('upiProofWa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + proofMsg;
+      const copyBtn = document.getElementById('copyBtn');
+      if (copyBtn) copyBtn.textContent = 'Copy UPI ID';
       const m = document.getElementById('upiModal');
+      if (!m) return;
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
 
     function closeModals() {
-      ['demoModal', 'upiModal'].forEach((id) => {
+      ['demoModal', 'upiModal'].forEach(function (id) {
         const el = document.getElementById(id);
+        if (!el) return;
         el.classList.add('hidden');
         el.classList.remove('flex');
       });
@@ -377,20 +382,25 @@
       const name = document.getElementById('demoName').value.trim();
       const phone = document.getElementById('demoPhone').value.trim();
       const slot = document.getElementById('demoSlot').value;
-      const msg = `Hi AetherFlow, I want to book a free live demo.\nName/Business: ${name}\nPhone: ${phone}\nPreferred Slot: ${slot}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      const msg = 'Hi AetherFlow, I want to book a free live demo.\nName/Business: ' + name + '\nPhone: ' + phone + '\nPreferred Slot: ' + slot;
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
       closeModals();
     }
 
     function copyUpi() {
-      navigator.clipboard?.writeText(UPI_ID);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(UPI_ID);
+      }
       const btn = document.getElementById('copyBtn');
-      btn.textContent = 'Copied ✓';
-      setTimeout(() => (btn.textContent = 'Copy UPI ID'), 1800);
+      if (btn) {
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.textContent = 'Copy UPI ID'; }, 1800);
+      }
     }
 
-    // Force all sections visible on mobile/desktop
-    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('show'));
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.classList.add('show');
+    });
   </script>
 </body>
 </html>
