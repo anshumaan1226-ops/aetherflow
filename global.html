@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background: #05070b; color: #f8fafc; overflow-x: hidden; }
-    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     .glass { background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.14); }
     .glow-btn { background: linear-gradient(135deg, #38bdf8, #6366f1); box-shadow: 0 0 28px rgba(99, 102, 241, 0.35); }
     .glow-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
@@ -55,7 +55,7 @@
       </p>
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#pricing" class="w-full sm:w-auto px-7 py-3.5 rounded-full glow-btn text-white font-semibold text-sm transition">
-          View Packages ($299–$999)
+          View Packages ($199–$999)
         </a>
         <button onclick="openDemoModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass hover:bg-white/10 text-white font-semibold text-sm transition">
           Request Live Preview
@@ -104,7 +104,7 @@
         <div>
           <div class="text-xs font-semibold tracking-wider text-sky-400 uppercase">Starter</div>
           <div class="mt-3 flex items-baseline gap-1">
-            <span class="text-4xl font-extrabold">$299</span>
+            <span class="text-4xl font-extrabold">$199</span>
             <span class="text-xs text-slate-400">USD / one-time</span>
           </div>
           <p class="text-sm text-slate-400 mt-2">Perfect for independent cafes, lounges, and campaign landing pages.</p>
@@ -115,8 +115,8 @@
             <li>• 48–72 hour delivery</li>
           </ul>
         </div>
-        <button onclick="openPaymentModal('Starter Package', 299, '16999')" class="mt-8 w-full py-3 rounded-xl glass hover:bg-white/10 font-semibold text-sm transition">
-          Get Starter ($299)
+        <button onclick="openPaymentModal('Starter Package', 199, '16999')" class="mt-8 w-full py-3 rounded-xl glass hover:bg-white/10 font-semibold text-sm transition">
+          Get Starter ($199)
         </button>
       </div>
 
@@ -198,19 +198,16 @@
       <p id="payPlanPrice" class="text-slate-300 text-sm mt-1">$499 USD</p>
 
       <div class="mt-6 space-y-3">
-        <!-- Debit / Credit Card -->
         <a id="cardPayBtn" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl glow-btn text-white font-semibold text-sm flex items-center justify-between transition">
           <span>Pay with Debit / Credit Card</span>
           <span>Visa / MC &rarr;</span>
         </a>
 
-        <!-- UPI Option -->
         <a id="upiPayBtn" href="#" class="w-full py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm flex items-center justify-between transition border border-white/10">
           <span>Pay via UPI (India / NRI)</span>
           <span class="text-xs text-sky-300">9917910098@ptaxis</span>
         </a>
 
-        <!-- WhatsApp Assist -->
         <button onclick="sendWhatsAppOrder()" class="w-full py-3 px-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-medium text-sm transition">
           Need an Invoice / Pay via WhatsApp
         </button>
@@ -288,39 +285,109 @@
       closeModal("demoModal");
     }
 
-    // === Three.js 3D Particle Background ===
+    // === Three.js 3D Moving Galaxy + Connected AI Agents ===
     const canvas = document.getElementById("bg-canvas");
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 5;
+    scene.fog = new THREE.FogExp2(0x05070b, 0.055);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 2.2, 8.5);
+
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    const particlesCount = 900;
-    const posArray = new Float32Array(particlesCount * 3);
-    for (let i = 0; i < particlesCount * 3; i++) {
-      posArray[i] = (Math.random() - 0.5) * 14;
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(posArray, 3));
-    const material = new THREE.PointsMaterial({ size: 0.025, color: 0x38bdf8, transparent: true, opacity: 0.7 });
-    const mesh = new THREE.Points(geometry, material);
-    scene.add(mesh);
+    // --- 1. Spiral Galaxy ---
+    const galaxyGroup = new THREE.Group();
+    const starCount = 2400;
+    const branches = 3;
+    const maxRadius = 11;
+    const positions = new Float32Array(starCount * 3);
+    const colors = new Float32Array(starCount * 3);
 
-    function animate() {
-      requestAnimationFrame(animate);
-      mesh.rotation.y += 0.0008;
-      mesh.rotation.x += 0.0004;
-      renderer.render(scene, camera);
-    }
-    animate();
+    const innerColor = new THREE.Color(0x38bdf8);
+    const midColor   = new THREE.Color(0x6366f1);
+    const outerColor = new THREE.Color(0xa855f7);
 
-    window.addEventListener("resize", () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+    for (let i = 0; i < starCount; i++) {
+      const i3 = i * 3;
+      const radius = Math.pow(Math.random(), 1.6) * maxRadius;
+      const spinAngle = radius * 0.9;
+      const branchAngle = ((i % branches) / branches) * Math.PI * 2;
+
+      const spread = 0.25 + radius * 0.14;
+      const randX = (Math.random() - 0.5) * spread;
+      const randY = (Math.random() - 0.5) * spread * 0.45;
+      const randZ = (Math.random() - 0.5) * spread;
+
+      positions[i3]     = Math.cos(branchAngle + spinAngle) * radius + randX;
+      positions[i3 + 1] = randY;
+      positions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + randZ;
+
+      const t = radius / maxRadius;
+      const mixed = innerColor.clone().lerp(midColor, Math.min(t * 2, 1));
+      if (t > 0.5) mixed.lerp(outerColor, (t - 0.5) * 2);
+
+      colors[i3]     = mixed.r;
+      colors[i3 + 1] = mixed.g;
+      colors[i3 + 2] = mixed.b;
+    }
+
+    const galaxyGeo = new THREE.BufferGeometry();
+    galaxyGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    galaxyGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+    const galaxyMat = new THREE.PointsMaterial({
+      size: 0.055,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
     });
-  </script>
-</body>
-</html>
+
+    const galaxyPoints = new THREE.Points(galaxyGeo, galaxyMat);
+    galaxyGroup.add(galaxyPoints);
+    galaxyGroup.rotation.x = 0.35;
+    scene.add(galaxyGroup);
+
+    // --- 2. Connected AI Agent Nodes ---
+    const agentGroup = new THREE.Group();
+    const agentCount = 18;
+    const agents = [];
+    const nodeGeo = new THREE.SphereGeometry(0.085, 16, 16);
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+    for (let i = 0; i < agentCount; i++) {
+      const mesh = new THREE.Mesh(nodeGeo, nodeMat);
+      const orbitRadius = 2.2 + Math.random() * 3.8;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (0.002 + Math.random() * 0.004) * (Math.random() > 0.5 ? 1 : -1);
+      const yOffset = (Math.random() - 0.5) * 2.8;
+      const ySpeed = 0.4 + Math.random() * 0.8;
+
+      mesh.position.set(Math.cos(angle) * orbitRadius, yOffset, Math.sin(angle) * orbitRadius);
+      agentGroup.add(mesh);
+      agents.push({ mesh, orbitRadius, angle, speed, yOffset, ySpeed });
+    }
+    scene.add(agentGroup);
+
+    const maxConnections = (agentCount * (agentCount - 1)) / 2;
+    const linePositions = new Float32Array(maxConnections * 6);
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute("position", new THREE.BufferAttribute(linePositions, 3));
+    const lineMat = new THREE.LineBasicMaterial({
+      color: 0x818cf8,
+      transparent: true,
+      opacity: 0.42,
+      blending: THREE.AdditiveBlending
+    });
+    const linesMesh = new THREE.LineSegments(lineGeo, lineMat);
+    agentGroup.add(linesMesh);
+
+    // --- 3. Interactive Mouse Parallax ---
+    let targetX = 0;
+    let targetY = 0;
+    window.addEventListener("mousemove", (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+     
