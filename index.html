@@ -3,348 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AetherFlow AI — Autonomous Growth & Web Systems</title>
+  <title>AetherFlow India — 3D Websites & Booking Systems</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-    :root {
-      --bg: #02040a;
-      --accent: #38bdf8;
-      --accent2: #818cf8;
-      --emerald: #10b981;
-    }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: #f8fafc;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, .font-display {
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    #webgl-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      pointer-events: none;
-    }
-    .vignette {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 35%, transparent 0%, rgba(2, 4, 10, 0.55) 60%, rgba(2, 4, 10, 0.92) 100%);
-    }
-    .glass {
-      background: rgba(10, 15, 28, 0.58);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass:hover {
-      transform: translateY(-5px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 25px 60px -20px rgba(56, 189, 248, 0.25);
-    }
-    .grad-text {
-      background: linear-gradient(135deg, #ffffff 10%, #bae6fd 45%, #38bdf8 75%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .reveal {
-      opacity: 1;
-      transform: translateY(28px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .pulse-dot {
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
+    body { font-family: 'Inter', sans-serif; background: #05070b; color: #f8fafc; overflow-x: hidden; }
+    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .glass { background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .glow-btn { background: linear-gradient(135deg, #38bdf8, #6366f1); box-shadow: 0 0 28px rgba(99, 102, 241, 0.35); }
+    .glow-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .modal-backdrop { background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(8px); }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Live 3D WebGL Canvas -->
-  <canvas id="webgl-canvas"></canvas>
-  <div class="vignette"></div>
+
+  <canvas id="bg-canvas"></canvas>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#02040a]/75 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
-      <a href="#" class="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
-        <span class="h-2.5 w-2.5 rounded-full bg-sky-400 shadow-[0_0_18px_#38bdf8]"></span>
-        <span>Aether<span class="text-sky-400">Flow</span></span>
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-bold text-lg tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_12px_#38bdf8]"></span>
+        AetherFlow <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-white/10 text-sky-300">India</span>
       </a>
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-slate-300">
-        <a href="#systems" class="hover:text-white transition">Systems</a>
-        <a href="#showcase" class="hover:text-white transition">Industries</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#features" class="hover:text-white transition">Features</a>
         <a href="#pricing" class="hover:text-white transition">Pricing</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
       </nav>
-      <button type="button" onclick="openDemoModal()" class="rounded-full bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-950 hover:bg-sky-300 transition shadow-[0_0_24px_rgba(255,255,255,0.2)]">
-        Book Demo
-      </button>
+      <div class="flex items-center gap-3">
+        <button onclick="openDemoModal()" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-full glow-btn text-white transition">
+          Book Free Demo
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Hero -->
-  <section class="mx-auto max-w-5xl px-4 pt-20 pb-20 text-center">
-    <div class="reveal inline-flex items-center gap-2.5 rounded-full border border-sky-400/25 bg-sky-500/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-sky-300 mb-7">
-      <span class="h-2 w-2 rounded-full bg-emerald-400 pulse-dot"></span>
-      Next-Gen 3D Web &amp; AI Automation Agency
-    </div>
-
-    <h1 class="reveal text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.06] grad-text">
-      Cinematic Websites.<br />Autonomous Revenue.
-    </h1>
-
-    <p class="reveal mx-auto mt-6 max-w-2xl text-sm sm:text-lg text-slate-300/90 leading-relaxed">
-      We build high-converting 3D-inspired websites paired with instant WhatsApp booking agents and zero-commission UPI payment flows for hotels, restaurants, and local brands.
-    </p>
-
-    <div class="reveal mt-9 flex flex-wrap items-center justify-center gap-4">
-      <button type="button" onclick="openDemoModal()" class="rounded-full bg-sky-400 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_35px_rgba(56,189,248,0.45)] hover:bg-sky-300 transition">
-        Book Free Live Demo →
-      </button>
-      <a href="#pricing" class="rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition">
-        View Packages
-      </a>
-    </div>
-
-    <!-- Live Metrics -->
-    <div class="reveal mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
-      <div class="glass rounded-2xl p-5">
-        <div class="font-display text-2xl sm:text-3xl font-bold text-sky-400">&lt; 30s</div>
-        <div class="mt-1 text-xs text-slate-400">WhatsApp Reply Speed</div>
+  <section class="min-h-[92vh] flex items-center justify-center pt-24 pb-16 px-5">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs text-sky-300 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Built for Hotels, Restaurants, Banquets & Cafes
       </div>
-      <div class="glass rounded-2xl p-5">
-        <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-400">0%</div>
-        <div class="mt-1 text-xs text-slate-400">OTA / UPI Commission</div>
-      </div>
-      <div class="glass rounded-2xl p-5">
-        <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">48 hrs</div>
-        <div class="mt-1 text-xs text-slate-400">Fastest Go-Live Time</div>
-      </div>
-      <div class="glass rounded-2xl p-5">
-        <div class="font-display text-2xl sm:text-3xl font-bold text-white">24/7</div>
-        <div class="mt-1 text-xs text-slate-400">AI Lead Qualification</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Systems -->
-  <section id="systems" class="mx-auto max-w-6xl px-4 py-16">
-    <div class="reveal text-center mb-12">
-      <p class="text-xs font-semibold uppercase tracking-widest text-sky-400">What We Build</p>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Engineered to Turn Traffic Into Bookings</h2>
-    </div>
-    <div class="grid md:grid-cols-3 gap-5">
-      <div class="reveal glass rounded-3xl p-7">
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 font-display font-bold">01</div>
-        <h3 class="text-xl font-bold text-white">3D Motion Web Systems</h3>
-        <p class="mt-2.5 text-sm text-slate-300/90 leading-relaxed">Interactive WebGL visuals, glassmorphic UI, and lightning-fast mobile pages designed to outperform outdated brochure sites.</p>
-      </div>
-      <div class="reveal glass rounded-3xl p-7">
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 font-display font-bold">02</div>
-        <h3 class="text-xl font-bold text-white">WhatsApp Booking Agent</h3>
-        <p class="mt-2.5 text-sm text-slate-300/90 leading-relaxed">Instant modal and click-to-chat flows that capture guest count, dates, and inquiries directly on WhatsApp without slow email forms.</p>
-      </div>
-      <div class="reveal glass rounded-3xl p-7">
-        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400 font-display font-bold">03</div>
-        <h3 class="text-xl font-bold text-white">Direct UPI &amp; 5★ Reviews</h3>
-        <p class="mt-2.5 text-sm text-slate-300/90 leading-relaxed">Collect token advances straight into your bank via UPI and route happy customers directly to your Google Maps 5-star review link.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Industry Use Cases -->
-  <section id="showcase" class="mx-auto max-w-6xl px-4 py-12">
-    <div class="reveal glass rounded-3xl p-7 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Built for Local High-Ticket Brands</p>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Stop Losing Bookings to Commissions &amp; Slow Replies</h2>
-        <ul class="mt-5 space-y-3 text-sm text-slate-300">
-          <li><strong class="text-white">Hotels &amp; Banquet Halls:</strong> Direct room &amp; event inquiries with UPI token advance—bypass 15–25% OTA commissions.</li>
-          <li><strong class="text-white">Restaurants &amp; Cafes:</strong> QR table menu, instant WhatsApp reservations, and automated weekend offer funnels.</li>
-          <li><strong class="text-white">Clinics &amp; Local Services:</strong> Smart 24/7 appointment booking and Google review boosters that rank higher on Maps.</li>
-        </ul>
-      </div>
-      <div class="rounded-2xl border border-white/10 bg-black/50 p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <span class="text-xs uppercase tracking-widest text-slate-400">Live Checkout Preview</span>
-          <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">UPI Active</span>
-        </div>
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-slate-300">Direct Bank UPI ID</span>
-          <span class="font-mono text-sky-300">9917910098@ptaxis</span>
-        </div>
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-slate-300">Instant Demo Line</span>
-          <span class="font-mono text-emerald-300">+91 99179 10098</span>
-        </div>
-        <button type="button" onclick="openDemoModal()" class="w-full rounded-xl bg-white/10 border border-white/15 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-white/20 transition">
-          Test the Booking Flow →
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+        Cinematic <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400">3D Websites</span> That Turn Visitors Into Bookings
+      </h1>
+      <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Fast, dark-mode WebGL websites with instant WhatsApp booking, UPI, and Debit/Credit Card checkout—delivered in 72 hours.
+      </p>
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#pricing" class="w-full sm:w-auto px-7 py-3.5 rounded-full glow-btn text-white font-semibold text-sm transition">
+          View Packages (₹4,999–₹19,999)
+        </a>
+        <button onclick="openDemoModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass hover:bg-white/10 text-white font-semibold text-sm transition">
+          Request Live Preview
         </button>
       </div>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+        <span>⚡ 72-Hour Delivery</span>
+        <span>🇮🇳 UPI + Card Checkout</span>
+        <span>📱 Mobile-First 3D</span>
+        <span>💬 Direct WhatsApp Leads</span>
+      </div>
     </div>
   </section>
 
-  <!-- Pricing / UPI Checkout -->
-  <section id="pricing" class="mx-auto max-w-6xl px-4 py-16">
-    <div class="reveal text-center mb-12">
-      <p class="text-xs font-semibold uppercase tracking-widest text-sky-400">Transparent Packages</p>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Launch Your System in 48 Hours</h2>
-      <p class="mt-2 text-sm text-slate-400">Direct UPI checkout to <span class="font-mono text-sky-300">9917910098@ptaxis</span> — zero hidden platform fees.</p>
-    </div>
-
+  <!-- Features -->
+  <section id="features" class="py-20 px-5 max-w-6xl mx-auto">
     <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-6">
+        <div class="text-sky-400 font-bold text-sm mb-2">01 / VISUAL IMPACT</div>
+        <h3 class="text-lg font-semibold mb-2">Interactive 3D Backgrounds</h3>
+        <p class="text-sm text-slate-400">Smooth Three.js WebGL motion that makes your venue look unforgettable compared to flat templates.</p>
+      </div>
+      <div class="glass rounded-2xl p-6">
+        <div class="text-indigo-400 font-bold text-sm mb-2">02 / CONVERSION</div>
+        <h3 class="text-lg font-semibold mb-2">1-Tap WhatsApp & UPI Flow</h3>
+        <p class="text-sm text-slate-400">Guests book tables, rooms, or events instantly via WhatsApp, GPay, PhonePe, Paytm, or Card.</p>
+      </div>
+      <div class="glass rounded-2xl p-6">
+        <div class="text-purple-400 font-bold text-sm mb-2">03 / PERFORMANCE</div>
+        <h3 class="text-lg font-semibold mb-2">Super Fast Mobile Load</h3>
+        <p class="text-sm text-slate-400">Lightweight single-file architecture hosted on global edge CDNs so customers never bounce on slow networks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-20 px-5 max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Simple, Transparent Pricing</h2>
+      <p class="text-slate-400 mt-3 text-sm sm:text-base">Pay via UPI (0% fee) or Debit/Credit Card. One-time build fee—no hidden monthly lock-in.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7 items-stretch">
       <!-- Starter -->
-      <div class="reveal glass rounded-3xl p-7 flex flex-col justify-between">
+      <div class="glass rounded-3xl p-8 flex flex-col justify-between">
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Starter</div>
-          <div class="mt-2 font-display text-4xl font-bold text-white">₹4,999</div>
-          <p class="mt-1 text-xs text-slate-400">Ideal for Cafes, Salons &amp; Local Shops</p>
+          <div class="text-xs font-semibold tracking-wider text-sky-400 uppercase">Starter</div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold">₹4,999</span>
+            <span class="text-xs text-slate-400">/ one-time</span>
+          </div>
+          <p class="text-sm text-slate-400 mt-2">Perfect for cafes, lounges, salons, and single-page promos.</p>
           <ul class="mt-6 space-y-3 text-sm text-slate-300">
-            <li>✓ Animated Mobile Landing Page</li>
-            <li>✓ 1-Tap WhatsApp Booking Modal</li>
-            <li>✓ Direct UPI Checkout Flow</li>
-            <li>✓ Print-Ready QR Code Link</li>
+            <li>• Cinematic 3D dark-mode landing page</li>
+            <li>• Mobile-optimized layout</li>
+            <li>• Direct WhatsApp booking modal</li>
+            <li>• 48–72 hour delivery</li>
           </ul>
         </div>
-        <button type="button" onclick="openUpiModal('Starter Package', '4999')" class="mt-8 w-full rounded-xl bg-sky-500 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 transition">
-          Pay via UPI — ₹4,999
+        <button onclick="openUpiModal('Starter Package', 4999)" class="mt-8 w-full py-3 rounded-xl glass hover:bg-white/10 font-semibold text-sm transition">
+          Get Starter (₹4,999)
         </button>
       </div>
 
-      <!-- Growth -->
-      <div class="reveal glass rounded-3xl p-7 border-sky-400/50 bg-sky-950/20 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute top-4 right-4 rounded-full bg-emerald-400/20 border border-emerald-400/40 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">Most Popular</div>
+      <!-- Growth (Popular) -->
+      <div class="glass rounded-3xl p-8 border-sky-400/50 relative flex flex-col justify-between shadow-[0_0_40px_rgba(56,189,248,0.12)]">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-sky-500 text-xs font-bold text-slate-950">
+          MOST POPULAR
+        </div>
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Growth</div>
-          <div class="mt-2 font-display text-4xl font-bold text-white">₹9,999</div>
-          <p class="mt-1 text-xs text-slate-400">Best for Hotels &amp; Fine-Dining Restaurants</p>
-          <ul class="mt-6 space-y-3 text-sm text-slate-300">
-            <li>✓ Everything in Starter</li>
-            <li>✓ 3D Motion Hero &amp; Custom Showcase</li>
-            <li>✓ Smart 5★ Google Review Filter</li>
-            <li>✓ Automated Follow-Up Scripts</li>
+          <div class="text-xs font-semibold tracking-wider text-sky-400 uppercase">Growth</div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold">₹9,999</span>
+            <span class="text-xs text-slate-400">/ one-time</span>
+          </div>
+          <p class="text-sm text-slate-400 mt-2">Complete booking site for hotels, restaurants & banquet halls.</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-200">
+            <li>• Everything in Starter</li>
+            <li>• Custom menu / room / gallery showcase</li>
+            <li>• UPI + Card checkout integration</li>
+            <li>• Google Maps & local SEO setup</li>
+            <li>• 7 days of priority tweaks</li>
           </ul>
         </div>
-        <button type="button" onclick="openUpiModal('Growth Package', '9999')" class="mt-8 w-full rounded-xl bg-white py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-300 transition">
-          Pay via UPI — ₹9,999
+        <button onclick="openUpiModal('Growth Package', 9999)" class="mt-8 w-full py-3 rounded-xl glow-btn text-white font-semibold text-sm transition">
+          Get Growth (₹9,999)
         </button>
       </div>
 
       <!-- Scale -->
-      <div class="reveal glass rounded-3xl p-7 flex flex-col justify-between">
+      <div class="glass rounded-3xl p-8 flex flex-col justify-between">
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest text-indigo-400">Scale</div>
-          <div class="mt-2 font-display text-4xl font-bold text-white">₹19,999</div>
-          <p class="mt-1 text-xs text-slate-400">For Banquet Halls &amp; Multi-Branch Brands</p>
+          <div class="text-xs font-semibold tracking-wider text-purple-400 uppercase">Scale</div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold">₹19,999</span>
+            <span class="text-xs text-slate-400">/ one-time</span>
+          </div>
+          <p class="text-sm text-slate-400 mt-2">Full flagship digital system for multi-venue hospitality brands.</p>
           <ul class="mt-6 space-y-3 text-sm text-slate-300">
-            <li>✓ Everything in Growth</li>
-            <li>✓ Multi-Agent Lead &amp; CRM Sync</li>
-            <li>✓ Custom Banquet / Room Estimator</li>
-            <li>✓ Priority Support &amp; Revisions</li>
+            <li>• Everything in Growth</li>
+            <li>• Custom 3D hero scene & animations</li>
+            <li>• Automated booking & inquiry workflow</li>
+            <li>• 30 days priority support</li>
           </ul>
         </div>
-        <button type="button" onclick="openUpiModal('Scale Package', '19999')" class="mt-8 w-full rounded-xl bg-indigo-500 py-3.5 text-sm font-bold text-white hover:bg-indigo-400 transition">
-          Pay via UPI — ₹19,999
+        <button onclick="openUpiModal('Scale Package', 19999)" class="mt-8 w-full py-3 rounded-xl glass hover:bg-white/10 font-semibold text-sm transition">
+          Get Scale (₹19,999)
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Final CTA -->
-  <section class="mx-auto max-w-4xl px-4 pb-20">
-    <div class="reveal glass rounded-3xl p-8 sm:p-12 text-center">
-      <h2 class="text-2xl sm:text-4xl font-bold text-white">Ready to Upgrade Your Brand?</h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-        Book a 10-minute walkthrough or message directly on WhatsApp to see a custom 3D preview tailored to your business.
-      </p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <button type="button" onclick="openDemoModal()" class="rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-300 transition">
-          Book Demo Slot
+  <!-- FAQ -->
+  <section id="faq" class="py-16 px-5 max-w-4xl mx-auto">
+    <div class="glass rounded-3xl p-8 space-y-5">
+      <h3 class="text-xl font-bold">Quick Questions</h3>
+      <div>
+        <div class="font-semibold text-sm text-white">How can I pay?</div>
+        <p class="text-sm text-slate-400 mt-1">Select any package to pay instantly via UPI (GPay, PhonePe, Paytm) at zero fee, or via Debit/Credit Card.</p>
+      </div>
+      <div>
+        <div class="font-semibold text-sm text-white">How fast will my website go live?</div>
+        <p class="text-sm text-slate-400 mt-1">Most landing pages go live within 48–72 hours after you share your venue details and photos on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 px-5 border-t border-white/10 text-center text-xs text-slate-500">
+    © 2026 AetherFlow India • WhatsApp: +91 9917910098
+  </footer>
+
+  <!-- UPI + Card Modal -->
+  <div id="upiModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-6 relative border border-white/15">
+      <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
+      <div class="text-xs font-semibold text-sky-400 uppercase tracking-wider">Secure Checkout</div>
+      <h3 id="upiTitle" class="text-2xl font-bold mt-1">Growth Package — UPI</h3>
+      <p id="upiAmountText" class="text-slate-300 text-sm mt-1">₹9,999</p>
+
+      <div class="mt-6 space-y-3">
+        <a id="upiDeepLink" href="#" class="w-full py-3.5 px-4 rounded-xl glow-btn text-white font-semibold text-sm flex items-center justify-between transition">
+          <span>Pay via UPI App (0% Fee)</span>
+          <span class="text-xs opacity-90">GPay / PhonePe &rarr;</span>
+        </a>
+
+        <button id="copyBtn" onclick="copyUpi()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/10 transition">
+          Copy UPI ID (9917910098@ptaxis)
         </button>
-        <a
-          href="https://wa.me/919917910098?text=Hi%20AetherFlow%2C%20I%20saw%20your%203D%20demo%20site%20and%20want%20one%20for%20my%20business."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition"
-        >
-          Chat on WhatsApp →
+
+        <a id="cardPayBtn" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 font-semibold text-sm flex items-center justify-between border border-indigo-400/30 transition">
+          <span>Pay via Debit / Credit Card</span>
+          <span class="text-xs">Visa / MC / RuPay &rarr;</span>
+        </a>
+
+        <a id="upiProofWa" href="https://wa.me/919917910098" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-medium text-sm flex items-center justify-center transition">
+          Send Payment Screenshot on WhatsApp &rarr;
         </a>
       </div>
     </div>
-  </section>
-
-  <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-500">
-    © 2026 AetherFlow AI Systems • Autonomous Web &amp; WhatsApp Automation
-  </footer>
+  </div>
 
   <!-- Book Demo Modal -->
-  <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-    <div class="w-full max-w-md rounded-3xl border border-white/15 bg-[#070b14] p-6 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display text-xl font-bold text-white">Book Your Free Demo</h3>
-        <button type="button" onclick="closeModals()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      <p class="mt-1 text-xs text-slate-400">Pick a slot—your booking goes straight to WhatsApp (+91 99179 10098).</p>
-      <form onsubmit="submitDemoToWhatsApp(event)" class="mt-5 space-y-3.5">
-        <input id="demoName" type="text" required placeholder="Your Name & Business (e.g., Hotel Royal)" class="w-full rounded-xl border border-white/15 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-sky-400" />
-        <input id="demoPhone" type="tel" required placeholder="Your WhatsApp Number" class="w-full rounded-xl border border-white/15 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-sky-400" />
-        <select id="demoSlot" class="w-full rounded-xl border border-white/15 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-sky-400">
-          <option value="Today Evening (6 PM - 8 PM IST)">Today Evening (6 PM - 8 PM IST)</option>
-          <option value="Tomorrow Morning (11 AM - 1 PM IST)">Tomorrow Morning (11 AM - 1 PM IST)</option>
-          <option value="Tomorrow Evening (5 PM - 7 PM IST)">Tomorrow Evening (5 PM - 7 PM IST)</option>
+  <div id="demoModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-6 relative border border-white/15">
+      <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
+      <h3 class="text-xl font-bold">Book a Free Live Demo</h3>
+      <p class="text-xs text-slate-400 mt-1">We'll reply on WhatsApp with a live concept tailored to your business.</p>
+      <form onsubmit="submitDemoToWhatsApp(event)" class="mt-5 space-y-3">
+        <input id="demoName" type="text" required placeholder="Your Name / Business Name" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-sm focus:outline-none focus:border-sky-400" />
+        <input id="demoPhone" type="tel" required placeholder="WhatsApp Number" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-sm focus:outline-none focus:border-sky-400" />
+        <select id="demoSlot" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-sm focus:outline-none focus:border-sky-400">
+          <option value="Starter (₹4,999)">Starter (₹4,999)</option>
+          <option value="Growth (₹9,999)" selected>Growth (₹9,999)</option>
+          <option value="Scale (₹19,999)">Scale (₹19,999)</option>
         </select>
-        <button type="submit" class="w-full rounded-xl bg-emerald-500 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition">
-          Confirm Slot on WhatsApp →
+        <button type="submit" class="w-full py-3 rounded-xl glow-btn text-white font-semibold text-sm transition">
+          Send on WhatsApp
         </button>
       </form>
     </div>
   </div>
 
-  <!-- UPI Payment Modal -->
-  <div id="upiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-    <div class="w-full max-w-md rounded-3xl border border-white/15 bg-[#070b14] p-6 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 id="upiTitle" class="font-display text-xl font-bold text-white">UPI Checkout</h3>
-        <button type="button" onclick="closeModals()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      <div class="mt-4 rounded-2xl border border-white/10 bg-slate-950 p-4 text-sm space-y-2.5">
-        <div class="flex justify-between"><span class="text-slate-400">Payee</span><span class="font-semibold text-white">AetherFlow AI</span></div>
-        <div class="flex justify-between"><span class="text-slate-400">UPI ID</span><span class="font-mono text-sky-300">9917910098@ptaxis</span></div>
-        <div class="flex justify-between"><span class="text-slate-400">Amount</span><span id="upiAmountText" class="font-bold text-emerald-400">₹4,999</span></div>
-      </div>
-      <div class="mt-4 grid grid-cols-2 gap-2.5">
-        <button id="copyBtn" type="button" onclick="copyUpi()" class="rounded-xl border border-white/15 bg-white/5 py-3 text-sm font-semibold text-white hover:bg-white/10 transition">
-          Copy UPI ID
-        </button>
-        <a id="upiDeepLink" href="upi://pay?pa=9917910098@ptaxis&pn=AetherFlow%20AI&am=4999&cu=INR&tn=AetherFlow%20Package" class="rounded-xl bg-sky-400 py-3 text-center text-sm font-bold text-slate-950 hover:bg-sky-300 transition">
-          Open UPI App
-        </a>
-      </div>
-      <a id="upiProofWa" href="https://wa.me/919917910098" target="_blank" rel="noopener noreferrer" class="mt-3 block w-full rounded-xl bg-emerald-500/15 border border-emerald-400/30 py-3 text-center text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition">
-        Send Payment Screenshot on WhatsApp →
-      </a>
-    </div>
-  </div>
-
-    <script>
+  <script>
     const WHATSAPP_NUMBER = '919917910098';
     const UPI_ID = '9917910098@ptaxis';
+    // Replace these with your live Razorpay INR Payment Links when ready
+    const CARD_LINKS = {
+      4999: 'https://wa.me/919917910098?text=Hi%20AetherFlow%2C%20please%20share%20the%20Card%20payment%20link%20for%20Starter%20(%E2%82%B94%2C999)',
+      9999: 'https://wa.me/919917910098?text=Hi%20AetherFlow%2C%20please%20share%20the%20Card%20payment%20link%20for%20Growth%20(%E2%82%B99%2C999)',
+      19999: 'https://wa.me/919917910098?text=Hi%20AetherFlow%2C%20please%20share%20the%20Card%20payment%20link%20for%20Scale%20(%E2%82%B919%2C999)'
+    };
 
     function openDemoModal() {
       const m = document.getElementById('demoModal');
@@ -354,14 +257,15 @@
     }
 
     function openUpiModal(planName, amount) {
-      document.getElementById('upiTitle').textContent = planName + ' — UPI';
+      document.getElementById('upiTitle').textContent = planName + ' — Checkout';
       document.getElementById('upiAmountText').textContent = '₹' + Number(amount).toLocaleString('en-IN');
       const note = encodeURIComponent('AetherFlow ' + planName);
-      document.getElementById('upiDeepLink').href = 'upi://pay?pa=' + UPI_ID + '&pn=AetherFlow%20AI&am=' + amount + '&cu=INR&tn=' + note;
-      const proofMsg = encodeURIComponent('Hi AetherFlow, I completed UPI payment of ₹' + amount + ' for ' + planName + '.');
+      document.getElementById('upiDeepLink').href = 'upi://pay?pa=' + UPI_ID + '&pn=AetherFlow&am=' + amount + '&cu=INR&tn=' + note;
+      document.getElementById('cardPayBtn').href = CARD_LINKS[amount];
+      const proofMsg = encodeURIComponent('Hi AetherFlow, I completed UPI payment of ₹' + Number(amount).toLocaleString('en-IN') + ' for ' + planName + '.');
       document.getElementById('upiProofWa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + proofMsg;
       const copyBtn = document.getElementById('copyBtn');
-      if (copyBtn) copyBtn.textContent = 'Copy UPI ID';
+      if (copyBtn) copyBtn.textContent = 'Copy UPI ID (' + UPI_ID + ')';
       const m = document.getElementById('upiModal');
       if (!m) return;
       m.classList.remove('hidden');
@@ -382,8 +286,8 @@
       const name = document.getElementById('demoName').value.trim();
       const phone = document.getElementById('demoPhone').value.trim();
       const slot = document.getElementById('demoSlot').value;
-      const msg = 'Hi AetherFlow, I want to book a free live demo.\nName/Business: ' + name + '\nPhone: ' + phone + '\nPreferred Slot: ' + slot;
-      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      const msg = 'Hi AetherFlow, I want to book a free live demo.\nName/Business: ' + name + '\nPhone: ' + phone + '\nPlan: ' + slot;
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
       closeModals();
     }
 
@@ -394,14 +298,172 @@
       const btn = document.getElementById('copyBtn');
       if (btn) {
         btn.textContent = 'Copied ✓';
-        setTimeout(function () { btn.textContent = 'Copy UPI ID'; }, 1800);
+        setTimeout(function () { btn.textContent = 'Copy UPI ID (' + UPI_ID + ')'; }, 1800);
       }
     }
 
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      el.classList.add('show');
+    // === Three.js 3D Moving Galaxy + Connected AI Agents ===
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x05070b, 0.055);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 2.2, 8.5);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // --- 1. Spiral Galaxy ---
+    const galaxyGroup = new THREE.Group();
+    const starCount = 2400;
+    const branches = 3;
+    const maxRadius = 11;
+    const positions = new Float32Array(starCount * 3);
+    const colors = new Float32Array(starCount * 3);
+
+    const innerColor = new THREE.Color(0x38bdf8);
+    const midColor   = new THREE.Color(0x6366f1);
+    const outerColor = new THREE.Color(0xa855f7);
+
+    for (let i = 0; i < starCount; i++) {
+      const i3 = i * 3;
+      const radius = Math.pow(Math.random(), 1.6) * maxRadius;
+      const spinAngle = radius * 0.9;
+      const branchAngle = ((i % branches) / branches) * Math.PI * 2;
+
+      const spread = 0.25 + radius * 0.14;
+      const randX = (Math.random() - 0.5) * spread;
+      const randY = (Math.random() - 0.5) * spread * 0.45;
+      const randZ = (Math.random() - 0.5) * spread;
+
+      positions[i3]     = Math.cos(branchAngle + spinAngle) * radius + randX;
+      positions[i3 + 1] = randY;
+      positions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + randZ;
+
+      const t = radius / maxRadius;
+      const mixed = innerColor.clone().lerp(midColor, Math.min(t * 2, 1));
+      if (t > 0.5) mixed.lerp(outerColor, (t - 0.5) * 2);
+
+      colors[i3]     = mixed.r;
+      colors[i3 + 1] = mixed.g;
+      colors[i3 + 2] = mixed.b;
+    }
+
+    const galaxyGeo = new THREE.BufferGeometry();
+    galaxyGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    galaxyGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const galaxyMat = new THREE.PointsMaterial({
+      size: 0.055,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    const galaxyPoints = new THREE.Points(galaxyGeo, galaxyMat);
+    galaxyGroup.add(galaxyPoints);
+    galaxyGroup.rotation.x = 0.35;
+    scene.add(galaxyGroup);
+
+    // --- 2. Connected AI Agent Nodes ---
+    const agentGroup = new THREE.Group();
+    const agentCount = 18;
+    const agents = [];
+    const nodeGeo = new THREE.SphereGeometry(0.085, 16, 16);
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+    for (let i = 0; i < agentCount; i++) {
+      const mesh = new THREE.Mesh(nodeGeo, nodeMat);
+      const orbitRadius = 2.2 + Math.random() * 3.8;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (0.002 + Math.random() * 0.004) * (Math.random() > 0.5 ? 1 : -1);
+      const yOffset = (Math.random() - 0.5) * 2.8;
+      const ySpeed = 0.4 + Math.random() * 0.8;
+
+      mesh.position.set(Math.cos(angle) * orbitRadius, yOffset, Math.sin(angle) * orbitRadius);
+      agentGroup.add(mesh);
+      agents.push({ mesh, orbitRadius, angle, speed, yOffset, ySpeed });
+    }
+    scene.add(agentGroup);
+
+    const maxConnections = (agentCount * (agentCount - 1)) / 2;
+    const linePositions = new Float32Array(maxConnections * 6);
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+    const lineMat = new THREE.LineBasicMaterial({
+      color: 0x818cf8,
+      transparent: true,
+      opacity: 0.42,
+      blending: THREE.AdditiveBlending
+    });
+    const linesMesh = new THREE.LineSegments(lineGeo, lineMat);
+    agentGroup.add(linesMesh);
+
+    // --- 3. Interactive Mouse Parallax ---
+    let targetX = 0;
+    let targetY = 0;
+    window.addEventListener('mousemove', function (e) {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 0.9;
+    });
+
+    // --- 4. Animation Loop ---
+    const clock = new THREE.Clock();
+    const connectDistance = 3.2;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+
+      galaxyPoints.rotation.y = elapsed * 0.08;
+      galaxyGroup.rotation.z = Math.sin(elapsed * 0.15) * 0.05;
+
+      for (let i = 0; i < agentCount; i++) {
+        const a = agents[i];
+        a.angle += a.speed;
+        a.mesh.position.x = Math.cos(a.angle) * a.orbitRadius;
+        a.mesh.position.z = Math.sin(a.angle) * a.orbitRadius;
+        a.mesh.position.y = a.yOffset + Math.sin(elapsed * a.ySpeed + i) * 0.45;
+      }
+
+      let ptr = 0;
+      const posAttr = lineGeo.attributes.position.array;
+      for (let i = 0; i < agentCount; i++) {
+        for (let j = i + 1; j < agentCount; j++) {
+          const p1 = agents[i].mesh.position;
+          const p2 = agents[j].mesh.position;
+          const dist = p1.distanceTo(p2);
+          if (dist < connectDistance) {
+            posAttr[ptr++] = p1.x;
+            posAttr[ptr++] = p1.y;
+            posAttr[ptr++] = p1.z;
+            posAttr[ptr++] = p2.x;
+            posAttr[ptr++] = p2.y;
+            posAttr[ptr++] = p2.z;
+          }
+        }
+      }
+      lineGeo.setDrawRange(0, ptr / 3);
+      lineGeo.attributes.position.needsUpdate = true;
+
+      camera.position.x += (targetX - camera.position.x) * 0.03;
+      camera.position.y += (2.2 - targetY - camera.position.y) * 0.03;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', function () {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
     });
   </script>
 </body>
 </html>
 
+  
